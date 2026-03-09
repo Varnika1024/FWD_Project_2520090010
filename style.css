@@ -1,0 +1,533 @@
+/* ============================= */
+/* GLOBAL RESET */
+/* ============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f3e8ff, #e0f2ff, #ffe4f0);
+}
+
+/* ============================= */
+/* LOGIN PAGE */
+/* ============================= */
+.auth-box {
+    background: white;
+    width: 360px;
+    padding: 35px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    margin: auto;
+    margin-top: 120px;
+}
+
+.auth-box h1 {
+    color: #5a4b81;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.auth-box p {
+    color: #777;
+    margin-bottom: 22px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 999px;
+    border: none;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-btn {
+    background: linear-gradient(135deg, #a18dff, #7fb1ff);
+}
+
+.register-btn {
+    background: linear-gradient(135deg, #ff9acb, #ffb6d5);
+}
+
+/* ============================= */
+/* HEADER (DASHBOARD) */
+/* ============================= */
+.header {
+    text-align: center;
+    padding-top: 80px;
+}
+
+.header h1 {
+    font-size: 52px;
+    color: #5a4b81;
+    font-weight: 700;
+}
+
+.header p {
+    font-size: 18px;
+    color: #777;
+    margin-top: 6px;
+}
+
+/* ============================= */
+/* DASHBOARD */
+/* ============================= */
+.dashboard {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+.cards {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 35px 70px rgba(0,0,0,0.18);
+}
+
+.card h2 {
+    font-size: 24px;
+    color: #5a4b81;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 15px;
+    color: #666;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #7fb1ff, #a18dff);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+.footer {
+    text-align: center;
+    margin-top: 70px;
+    padding-bottom: 30px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* ============================= */
+/* GIVE REVIEW PAGE */
+/* ============================= */
+.give-review-page {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px;
+    min-height: 100vh;
+    gap: 60px;
+}
+
+.give-left {
+    max-width: 520px;
+}
+
+.give-left h1 {
+    font-size: 56px;
+    color: #5a4b81;
+}
+
+.give-left p {
+    font-size: 18px;
+    color: #666;
+    margin-top: 12px;
+}
+
+.give-right {
+    background: white;
+    width: 440px;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+.give-right h2 {
+    margin-bottom: 20px;
+    color: #5a4b81;
+}
+
+.give-right form {
+    display: flex;
+    flex-direction: column;
+}
+
+.give-right label {
+    font-weight: 600;
+    margin: 10px 0 6px;
+    color: #444;
+}
+
+.give-right input,
+.give-right select,
+.give-right textarea {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.give-right textarea {
+    height: 90px;
+    resize: none;
+}
+
+.give-right button {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #a18dff, #7fb1ff);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* ============================= */
+/* MY PREVIOUS REVIEWS */
+/* ============================= */
+.my-reviews {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.my-reviews h2 {
+    text-align: center;
+    font-size: 36px;
+    color: #5a4b81;
+    margin-bottom: 40px;
+}
+
+.my-review-card {
+    background: white;
+    padding: 28px;
+    border-radius: 26px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+    margin-bottom: 30px;
+}
+
+.my-review-card h3 {
+    font-size: 22px;
+    color: #5a4b81;
+    margin-bottom: 8px;
+}
+
+.my-review-card p {
+    font-size: 15px;
+    color: #555;
+    margin: 4px 0;
+}
+
+.review-text {
+    margin-top: 10px;
+    font-style: italic;
+    color: #777;
+}
+
+/* ============================= */
+/* VIEW REVIEWS PAGE */
+/* ============================= */
+.review-wrapper {
+    background: white;
+    max-width: 900px;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    margin: 80px auto;
+}
+
+.review-wrapper h1 {
+    text-align: center;
+    color: #5a4b81;
+    margin-bottom: 30px;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.review-item {
+    background: #f8f9ff;
+    padding: 30px;
+    border-radius: 26px;
+}
+
+.review-item h3 {
+    color: #5a4b81;
+    margin-bottom: 8px;
+}
+
+.review-details {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.detail-box {
+    flex: 1;
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+@media (max-width: 900px) {
+    .give-review-page {
+        flex-direction: column;
+        padding: 40px;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .header h1 {
+        font-size: 40px;
+    }
+}
+
+/* ============================= */
+/* PAST REVIEWS COLUMN */
+/* ============================= */
+.past-reviews {
+    width: 320px;
+}
+
+.past-reviews h2 {
+    font-size: 28px;
+    color: #5a4b81;
+    margin-bottom: 20px;
+}
+
+.past-review-card {
+    background: white;
+    padding: 20px;
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    margin-bottom: 20px;
+}
+
+.past-review-card h3 {
+    color: #5a4b81;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.past-review-card p {
+    font-size: 14px;
+    color: #555;
+    margin: 3px 0;
+}
+
+.review-text {
+    margin-top: 8px;
+    font-style: italic;
+    color: #777;
+}
+
+/* ============================= */
+/* RESPONSIVE FIX */
+/* ============================= */
+@media (max-width: 1100px) {
+    .give-review-page {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .past-reviews {
+        width: 100%;
+        max-width: 420px;
+    }
+}
+/* ============================= */
+/* VIEW MY REVIEWS LINK STYLE */
+/* ============================= */
+.view-my-reviews {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e8b0cb, #ffb6d5);
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.view-my-reviews:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.18);
+}
+
+
+/* ============================= */
+/* REVIEW POPUP */
+/* ============================= */
+#reviewPopup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 520px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+    z-index: 999;
+}
+
+#reviewPopup h2 {
+    color: #5a4b81;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+
+/* ============================= */
+/* REVIEW CARD IN POPUP */
+/* ============================= */
+#reviewsContainer div {
+    background: #f8f9ff;
+    padding: 18px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+#reviewsContainer h3 {
+    color: #5a4b81;
+    margin-bottom: 6px;
+}
+
+#reviewsContainer p {
+    font-size: 14px;
+    color: #555;
+}
+
+
+/* ============================= */
+/* EDIT & DELETE BUTTONS */
+/* ============================= */
+#reviewsContainer button {
+    margin-top: 10px;
+    margin-right: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+    color: white;
+}
+
+#reviewsContainer button:first-of-type {
+    background: linear-gradient(135deg, #7fb1ff, #a18dff);
+}
+
+#reviewsContainer button:last-of-type {
+    background: linear-gradient(135deg, #ff9acb, #ffb6d5);
+}
+
+
+/* ============================= */
+/* CLOSE BUTTON */
+/* ============================= */
+#reviewPopup button:last-child {
+    margin-top: 16px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #a18dff, #7fb1ff);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+/* ============================= */
+/* RATING DROPDOWN STYLE */
+/* ============================= */
+
+.give-right select {
+    background: #f8f9ff;
+    border: 1px solid #dcd6ff;
+}
+
+.give-right select:focus {
+    outline: none;
+    border-color: #a18dff;
+    box-shadow: 0 0 0 2px rgba(161,141,255,0.2);
+}
+/* Back Arrow Navigation */
+
+.back-arrow {
+position: absolute;
+top: 20px;
+left: 20px;
+text-decoration: none;
+font-size: 18px;
+font-weight: 600;
+color: #333;
+background: white;
+padding: 8px 14px;
+border-radius: 8px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+transition: 0.2s;
+}
+
+.back-arrow:hover {
+background: #f2f2f2;
+}

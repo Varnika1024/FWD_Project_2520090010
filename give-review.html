@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Give Review | TravelMate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+
+<a href="dashboard.html" class="back-arrow">← Back</a>
+
+
+<div class="give-review-page">
+
+<!-- LEFT TEXT -->
+<div class="give-left">
+
+<h1>Share Your Journey</h1>
+
+<p>
+Your experiences can help other travelers plan better.
+Add a review and keep track of what you’ve shared
+</p>
+
+<p class="view-my-reviews" onclick="toggleReviews()">
+View My Reviews
+</p>
+
+</div>
+
+
+<!-- REVIEW FORM -->
+<div class="give-right">
+
+<h2>Add a Review</h2>
+
+<form id="reviewForm">
+
+<label>Select Location</label>
+<select id="location" required>
+<option value="">-- Choose City --</option>
+<option>Hyderabad</option>
+<option>Delhi</option>
+<option>Mumbai</option>
+</select>
+
+
+<label>Tourist Places Visited</label>
+<input type="text" id="places" placeholder="Charminar, Golconda Fort" required>
+
+<label>Places Rating (1-5)</label>
+<select id="placesRating">
+<option value="">Rate Places</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+
+
+<label>Hotel Stayed</label>
+<input type="text" id="hotel" placeholder="Hotel name">
+
+<label>Hotel Rating (1-5)</label>
+<select id="hotelRating">
+<option value="">Rate Hotel</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+
+
+<label>Food to Try</label>
+<input type="text" id="food" placeholder="Biryani, Street food">
+
+<label>Food Rating (1-5)</label>
+<select id="foodRating">
+<option value="">Rate Food</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+
+
+<label>Your Experience</label>
+<textarea id="experience" placeholder="Describe your experience..." required></textarea>
+
+
+<label>Overall Experience Rating (1-5)</label>
+<select id="overallRating" required>
+<option value="">Rate Overall</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+
+
+<button type="submit">Submit Review</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- POPUP FOR MY REVIEWS -->
+
+<div id="reviewPopup" style="display:none;">
+
+<h2>My Reviews</h2>
+
+<div id="reviewsContainer"></div>
+
+<button onclick="toggleReviews()">Close</button>
+
+</div>
+
+
+
+<script>
+
+const form = document.getElementById("reviewForm");
+const reviewsContainer = document.getElementById("reviewsContainer");
+
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const review = {
+
+location: document.getElementById("location").value,
+places: document.getElementById("places").value,
+hotel: document.getElementById("hotel").value,
+food: document.getElementById("food").value,
+experience: document.getElementById("experience").value,
+
+overallRating: document.getElementById("overallRating").value,
+foodRating: document.getElementById("foodRating").value,
+hotelRating: document.getElementById("hotelRating").value,
+placesRating: document.getElementById("placesRating").value
+
+};
+
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+reviews.push(review);
+
+localStorage.setItem("reviews", JSON.stringify(reviews));
+
+form.reset();
+
+alert("Thank you for the review");
+
+window.location.href = "dashboard.html";
+
+});
+
+
+
+function toggleReviews(){
+
+const popup = document.getElementById("reviewPopup");
+
+if(popup.style.display === "none"){
+popup.style.display = "block";
+loadReviews();
+}else{
+popup.style.display = "none";
+}
+
+}
+
+
+
+function loadReviews(){
+
+reviewsContainer.innerHTML = "";
+
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+reviews.forEach((review,index)=>{
+
+const card = document.createElement("div");
+
+card.innerHTML = `
+
+<h3>${review.location}</h3>
+
+<p><strong>Places:</strong> ${review.places}</p>
+
+<p><strong>Hotel:</strong> ${review.hotel || "-"}</p>
+
+<p><strong>Food:</strong> ${review.food || "-"}</p>
+
+<p><strong>Experience:</strong> ${review.experience}</p>
+
+<p><strong>Overall Rating:</strong> ${review.overallRating}</p>
+
+<p><strong>Food Rating:</strong> ${review.foodRating || "-"}</p>
+
+<p><strong>Hotel Rating:</strong> ${review.hotelRating || "-"}</p>
+
+<p><strong>Places Rating:</strong> ${review.placesRating || "-"}</p>
+
+<button onclick="editReview(${index})">Edit</button>
+
+<button onclick="deleteReview(${index})">Delete</button>
+
+`;
+
+reviewsContainer.appendChild(card);
+
+});
+
+}
+
+
+
+function deleteReview(index){
+
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+reviews.splice(index,1);
+
+localStorage.setItem("reviews", JSON.stringify(reviews));
+
+loadReviews();
+
+}
+
+
+
+function editReview(index){
+
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+const review = reviews[index];
+
+document.getElementById("location").value = review.location;
+document.getElementById("places").value = review.places;
+document.getElementById("hotel").value = review.hotel;
+document.getElementById("food").value = review.food;
+document.getElementById("experience").value = review.experience;
+
+document.getElementById("overallRating").value = review.overallRating;
+document.getElementById("foodRating").value = review.foodRating;
+document.getElementById("hotelRating").value = review.hotelRating;
+document.getElementById("placesRating").value = review.placesRating;
+
+deleteReview(index);
+
+toggleReviews();
+
+}
+
+</script>
+<script src="js/script.js"></script>
+</body>
+</html>

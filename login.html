@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Reviews - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-box">
+    <h1>Travel Reviews</h1>
+    <p>Login or Register to continue</p>
+
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button class="login-btn" onclick="login()">Login</button>
+    <button class="register-btn">Register</button>
+</div>
+
+<script>
+function login(){
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if(email === "" || password === ""){
+        alert("Please enter email and password");
+        return;
+    }
+
+    window.location.href = "dashboard.html";
+}
+</script>
+<script src="js/script.js"></script>
+</body>
+</html>
